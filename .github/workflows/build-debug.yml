@@ -25,7 +25,8 @@ jobs:
         shell: bash
         run: |
           cd android
-          ./gradlew assembleRelease -PMYAPP_UPLOAD_STORE_FILE='' || ./gradlew assembleDebug
+          # 不传任何签名参数，build.gradle 会自动回退到项目自带的 debug.keystore
+          ./gradlew assembleRelease
 
       - name: Get package version
         run: |
@@ -38,6 +39,11 @@ jobs:
           mkdir -p ./artifacts
           find android/app/build/outputs/apk -name "*.apk" -exec cp {} ./artifacts/ \;
           ls -la ./artifacts
+          # 校验 APK 里确实包含了 JS bundle
+          for f in ./artifacts/*.apk; do
+            echo "--- $f ---"
+            unzip -l "$f" | grep -E "index.android.bundle|classes.dex" | head -3
+          done
 
       - name: Upload Artifact
         uses: actions/upload-artifact@v4

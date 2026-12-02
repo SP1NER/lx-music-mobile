@@ -127,7 +127,7 @@ android {
     }
     signingConfigs {
         release {
-            if (project.hasProperty('MYAPP_UPLOAD_STORE_FILE')) {
+            if (project.hasProperty('MYAPP_UPLOAD_STORE_FILE') && project.property('MYAPP_UPLOAD_STORE_FILE')) {
                 storeFile file(MYAPP_UPLOAD_STORE_FILE)
                 storePassword MYAPP_UPLOAD_STORE_PASSWORD
                 keyAlias MYAPP_UPLOAD_KEY_ALIAS
@@ -163,7 +163,8 @@ android {
             minifyEnabled enableProguardInReleaseBuilds
             proguardFiles getDefaultProguardFile("proguard-android.txt"), "proguard-rules.pro"
 
-            if (project.hasProperty('MYAPP_UPLOAD_STORE_FILE') || rootProject.file("keystore.properties").exists()) {
+            def hasUploadKeystore = project.hasProperty('MYAPP_UPLOAD_STORE_FILE') && project.property('MYAPP_UPLOAD_STORE_FILE')
+            if (hasUploadKeystore || rootProject.file("keystore.properties").exists()) {
                 signingConfig signingConfigs.release
             } else {
                 signingConfig signingConfigs.debug
