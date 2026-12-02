@@ -1,5 +1,5 @@
 {
-  "name": "lx-music-mobile",
+  "name": "hikigaya-music-mobile",
   "version": "1.9.4",
   "versionCode": 81,
   "private": true,
@@ -34,10 +34,7 @@
     "music-player",
     "react-native-app"
   ],
-  "author": {
-    "name": "lyswhut",
-    "email": "lyswhut@qq.com"
-  },
+  "author": "比企古西",
   "license": "Apache-2.0",
   "bugs": {
     "url": "https://github.com/lyswhut/lx-music-mobile/issues"
@@ -103,5 +100,6 @@
     "react-native-navigation": {
       "lodash": "^4.18"
     }
-  }
+  },
+  "description": "比企古音乐 - 一个音乐查找助手"
 }

@@ -295,6 +295,24 @@ const defaultThemes = [
       'c-badge-tertiary': 'var(c-primary-light-100)',
     },
   },
+  {
+    id: 'deadfish',
+    name: '死鱼眼',
+    isDark: true,
+    config: {
+      primary: 'rgb(104, 128, 164)',
+      font: 'rgb(255, 255, 255)',
+      'c-app-background': 'rgba(16, 20, 28, 0)',
+      'c-main-background': 'rgba(16, 20, 28, 0.88)',
+      'bg-image': 'deadfish.jpg',
+      'bg-image-position': 'center',
+      'bg-image-size': 'cover',
+
+      'c-badge-primary': 'var(c-primary)',
+      'c-badge-secondary': '#6880a4',
+      'c-badge-tertiary': '#6880a4',
+    },
+  },
 ]
 
 const themes = defaultThemes.map(({ config: { primary, font, ...extInfo }, ...themeInfo }) => {
