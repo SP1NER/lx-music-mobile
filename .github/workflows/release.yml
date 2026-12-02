@@ -9,6 +9,8 @@ jobs:
   Android:
     name: Android
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
     steps:
       - name: Check out git repository
         uses: actions/checkout@v4
@@ -153,6 +155,8 @@ jobs:
   Release:
     name: Release
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
     # needs: [Android, Android_SL]
     needs: [Android]
     steps:
